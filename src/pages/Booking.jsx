@@ -9,29 +9,9 @@ import { getPackagePrice, formatINR } from '../config/pricing';
 import BirthDetailsInput from '../components/BirthDetailsInput';
 import { Smartphone, Landmark, Home as HomeIcon, Star, AlertTriangle, CheckCircle2, MessageCircle, Phone, Mail, FileText, CalendarClock, Video, Gift } from 'lucide-react';
 import { isValidPhone, PHONE_HELP_HI, PHONE_HELP_EN } from '../utils/phone';
-
-// Captures lead-source data (UTM params from ad campaigns, or the referring
-// site) at the moment someone submits a booking, so the team can see which
-// marketing channel each enquiry actually came from.
-function getLeadAttribution() {
-    if (typeof window === 'undefined') return { source: 'website' };
-
-    const params = new URLSearchParams(window.location.search);
-    const utmSource = params.get('utm_source') || '';
-    let referrerHost = '';
-    try {
-        referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
-    } catch { /* ignore malformed referrers */ }
-
-    return {
-        source: utmSource || referrerHost || 'direct',
-        utmSource,
-        utmMedium: params.get('utm_medium') || '',
-        utmCampaign: params.get('utm_campaign') || '',
-        landingPath: `${window.location.pathname}${window.location.search}`,
-        referrerHost,
-    };
-}
+// Lead-source attribution (UTM params / referring site, remembered from the landing page)
+// is sent with each booking so the team can see which channel an enquiry came from.
+import { getLeadAttribution } from '../utils/leadSource';
 
 export default function Booking() {
     const [searchParams] = useSearchParams();

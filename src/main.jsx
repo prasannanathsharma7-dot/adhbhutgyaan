@@ -20,6 +20,11 @@ import '@fontsource/playfair-display/800.css';
 import '@fontsource/tiro-devanagari-hindi/400.css';
 import '@fontsource/tiro-devanagari-hindi/400-italic.css';
 import './index.css';
+import { captureFirstTouch } from './utils/leadSource';
+
+// Remember the landing UTM / referrer (e.g. Instagram bio link) before the visitor navigates
+// inside the app, so a later booking is attributed to where they actually came from.
+captureFirstTouch();
 
 const rootEl = document.getElementById('root');
 const app = (
